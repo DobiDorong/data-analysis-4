@@ -5,7 +5,8 @@
 #   1. TODO 아래에 코드를 쓰고 저장한 뒤, 저장소 폴더에서 돌립니다.
 #        맥      python3 실습/문제/03_NumPy_센서데이터와_이상탐지_문제.py
 #        윈도우  python 실습\문제\03_NumPy_센서데이터와_이상탐지_문제.py
-#   2. 「이렇게 나오면 맞습니다」 칸과 글자 하나까지 같으면 맞습니다.
+#   2. 「이렇게 나오면 맞습니다」 칸과 숫자가 같으면 맞습니다(칸 맞춤은 참고).
+#      값 앞에 붙은 머리말(table:, 길이: 같은 글자)과 칸 맞춤은 참고로 화면을 보고 따라 써 보세요. 채점은 숫자로 합니다.
 #   3. 변수 이름은 직접 지으세요. ★ 는 돌리기 전에 답부터 적어 보라는 뜻입니다.
 #   4. 쓰는 도구 줄에 함수 모양을 적어 뒀습니다. 외우지 말고 보고 쓰세요.
 #      더 막히면 힌트에 적힌 교안 파일의 [섹션 번호]를 열어 같은 모양을 찾으세요.
@@ -33,10 +34,12 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "d
 #
 #  주어진 것)  volt, cur, press (16_welding.csv 에서 한 열씩 읽어 둔 1차원 배열 3개)
 #  할 일)
-#    1. 세 배열을 column_stack 으로 합쳐 table 에 담고 shape · ndim · size 를 출력하세요.
+#    1. 세 배열을 column_stack 으로 합쳐 table 에 담고 shape · ndim · size 를 머리말 'table:' 뒤에 한 줄로 출력하세요.
 #    2. 열별 평균을 이름과 함께 세 줄로 출력하세요. (이름 리스트 ["용접전압", "용접전류", "가압력"] 와 for 사용, 소수 둘째)
+#       칸 맞춤은 f-string 으로 이름 {이름:<6}, 평균 {값:>9.2f} 입니다(01 교안 f-string 메모).
 #    3. 같은 세 배열을 vstack 으로 쌓은 stacked 의 shape 와, stacked.mean(axis=0) 의 개수(.shape)를 출력하세요.
-#    4. stacked.T 가 table 과 같은지 np.array_equal 로 출력하세요.
+#       머리말은 'vstack:' 과 '/ axis=0 평균 개수:' 입니다.
+#    4. stacked.T 가 table 과 같은지 np.array_equal 로 머리말 '전치하면 같은가:' 뒤에 출력하세요.
 #    -> 아래 화면처럼 6줄
 #
 #  ★ column_stack 의 shape 은 (162, 3) 일까요, (3, 162) 일까요? vstack 한 것의 열별 평균은 몇 개가 나올까요?
@@ -87,10 +90,10 @@ print(np.array_equal(stacked.T, table))
 #
 #  주어진 것)  volt, cur, press (162개씩), 그리고 short 는 아래에서 직접 만드는 161개 배열
 #  할 일)
-#    1. press 의 앞 161개를 short 에 담고 volt 와 short 의 길이를 출력하세요.
-#    2. column_stack([volt, short]) 를 try 로 감싸 오류 이름을 출력하세요.
-#    3. vstack([volt, short]) 도 같은 식으로 출력하세요.
-#    4. hstack([volt, short]) 의 shape 를 출력하고, 오류가 났는지 안 났는지 한 줄 덧붙이세요.
+#    1. press 의 앞 161개를 short 에 담고 volt 와 short 의 길이를 머리말 '길이:' 뒤에 출력하세요.
+#    2. column_stack([volt, short]) 를 try 로 감싸 오류 이름을 머리말 'column_stack:' 뒤에 출력하세요.
+#    3. vstack([volt, short]) 도 같은 식으로 머리말 'vstack:' 뒤에 출력하세요.
+#    4. hstack([volt, short]) 의 shape 를 머리말 'hstack:' 뒤에 출력하고, 같은 줄 끝에 오류가 났는지 안 났는지를 화면처럼 붙이세요.
 #    -> 아래 화면처럼 4줄
 #
 #  ★ 세 가지 중 오류가 안 나는 건 어느 것일까요? 그 결과는 센서 두 개를 합친 것일까요?
@@ -150,6 +153,7 @@ except Exception as e:
 #    2. genfromtxt 로 다섯 열을 읽어 data 에 담고 shape 를 출력하세요.
 #    3. nan 총 개수와 열별 nan 개수를 출력하세요.
 #    4. 열별 nan 개수를 이름과 함께 한 줄씩 출력하고, 가장 많은 열 이름을 마지막 줄에 출력하세요. (for 와 if 로)
+#       칸 맞춤은 이름 {이름:<10}, 개수 {개수:>4} 입니다(참고).
 #    -> 아래 화면처럼 9줄
 #
 #  ★ loadtxt 는 어떤 오류를 낼까요? 다섯 열 중 빈 칸이 가장 많은 열은 몇 번째일 것 같나요?
@@ -214,10 +218,11 @@ print("가장 많은 열:", max_name)
 #
 #  주어진 것)  data, names (미리 읽어 뒀습니다) · sensor_02 는 data 의 첫 열
 #  할 일)
-#    1. s2.mean() 과 s2.max() 를 출력하세요.
-#    2. (s2 == np.nan).sum() 과 np.isnan(s2).sum() 을 출력하세요.
-#    3. nanmean · nanstd · nanmin · nanmax 를 f-string(소수 넷째)으로 한 줄에 출력하세요.
-#    4. nan 이 아닌 개수 alive 를 구하고, nansum / alive 와 nansum / 전체 개수를 소수 넷째로 출력하세요. 어느 쪽이 nanmean 과 같은가요?
+#    1. s2.mean() 과 s2.max() 를 머리말 'mean:' 과 '/ max:' 뒤에 한 줄로 출력하세요.
+#    2. (s2 == np.nan).sum() 과 np.isnan(s2).sum() 을 머리말 '== np.nan:' 과 '/ np.isnan:' 뒤에 한 줄로 출력하세요.
+#    3. nanmean · nanstd 는 소수 넷째, nanmin · nanmax 는 소수 둘째로 f-string 한 줄에 출력하세요. (머리말은 화면 그대로)
+#    4. nan 이 아닌 개수 alive 를 구하고, nansum / alive 와 nansum / 전체 개수를 소수 넷째로 출력하세요. (머리말은 화면 그대로)
+#    5. 둘 중 어느 쪽이 nanmean 과 같은지 화면처럼 한 문장으로 출력하세요.
 #    -> 아래 화면처럼 5줄
 #
 #  ★ (s2 == np.nan).sum() 은 몇 일까요? nansum / 전체 개수 는 nanmean 보다 클까요, 작을까요?
@@ -263,6 +268,7 @@ print("nanmean 과 같은 것은 alive로 나눴을때")
 #    np.where(조건, 참일 때 값, 아닐 때 값)   (새 배열을 돌려줌 · 원본은 그대로)
 #    배열[np.isnan(배열)] = 값   (True 인 칸에 대입 · 원본이 바뀜)
 #    np.nanmean(배열) · np.nanstd(배열) · 배열.mean() · 배열.std()
+#    data[:, 1]   (열 하나 꺼내기 · 이렇게 : 로 꺼낸 것은 새 복사본이 아니라 원본 data 와 같은 칸을 보는 '뷰' 입니다)
 #
 #  sensor_03 (빈 칸 15개)의 빈 칸을 그 열의 평균으로 채워 분석에 쓸 수 있게 만듭니다.
 #  채운 뒤에 평균과 표준편차가 어떻게 달라지는지, 그리고 원본이 바뀌는 경우와 안 바뀌는 경우를 봅니다.
@@ -377,9 +383,10 @@ print(
 # [03-7] (7/8) Z-score 로 이상 고르기 -- 임계값을 바꿔 가며
 # =====================================================================
 #  쓰는 도구 :
-#    z = np.abs(배열 - np.nanmean(배열)) / np.nanstd(배열)   (nan 이 있는 열)
+#    np.abs(배열)   (절댓값)  ·  np.nanmean(배열) · np.nanstd(배열)   (nan 을 건너뛴 평균 · 표준편차)
+#    Z-score 식은 교안 03 파일 [9] 머리 설명에 있습니다. nan 이 있는 열이라 어떤 평균·표준편차를 쓸지 골라 보세요
 #    for t in (1.5, 2.0, 2.5, 3.0):   ·   (z > t).sum()   ·   np.where(z > t)[0]   (줄 번호)
-#    f"{t:.1f}"  ·  배열[:3]  (앞 3개)
+#    f"{t:.1f}"  ·  배열[:개수]  (앞에서 개수만큼, 숫자만 바꿔 쓰세요)
 #
 #  공기압축기 오일온도(12_metro_compressor.csv 의 번호 4)에는 빈 칸이 하나 있습니다.
 #  |Z| 기준선을 1.5 에서 3.0 까지 바꿔 가며 잡히는 줄 수가 어떻게 변하는지 봅니다. 3 시그마는 약속일 뿐입니다.
@@ -387,7 +394,7 @@ print(
 #  주어진 것)  파일 읽는 줄은 직접 쓰세요. 오일온도는 번호 4 열 하나뿐입니다.
 #  할 일)
 #    1. genfromtxt 로 오일온도 한 열을 읽어 oil 에 담고(skip_header=1, usecols=4) nan 개수를 출력하세요.
-#    2. nan 을 건너뛰는 평균·표준편차로 |Z| 를 계산해 zabs 에 담으세요.
+#    2. 알맞은 평균·표준편차로 |Z| 를 계산해 zabs 에 담으세요.
 #    3. 기준선 1.5 · 2.0 · 2.5 · 3.0 마다 "|Z| > 기준  ->  N개" 를 출력하세요.
 #    4. 기준선 2.0 에서 잡힌 줄 번호(앞 5개)를 np.where 로 출력하세요.
 #    5. nan 이던 자리의 |Z| 값을 앞 1개만 출력하고, 왜 그 줄이 잡힌 목록에 안 들어가는지 한 줄 주석으로 적으세요.
@@ -430,10 +437,10 @@ print("nan이던 자리의 |Z| 값:", zabs[np.isnan(oil)])
 # [03-8] (8/8) 종합 -- 이상치가 자기를 숨기는 장면과 IQR 검산
 # =====================================================================
 #  쓰는 도구 :
-#    x = 배열[~np.isnan(배열)]   (nan 을 걸러낸 새 배열)  ·  mask = np.ones(x.size, dtype=bool)
-#    for turn in range(1, 6):  ...  if np.array_equal(~far, mask): break   (더 안 바뀌면 멈춤)
-#    q1, q3 = np.percentile(x, [25, 75])  ·  iqr = q3 - q1  ·  low = q1 - 1.5 * iqr  ·  high = q3 + 1.5 * iqr
-#    (조건1) & (조건2)   ·   (x < low) | (x > high)
+#    배열[~np.isnan(배열)]   (nan 이 아닌 것만 남긴 새 배열)  ·  np.ones(개수, dtype=bool)   (전부 True 인 배열)
+#    for turn in range(1, 6):   ·   np.array_equal(a, b)   ·   break   (결과가 더 안 바뀌면 멈춤)
+#    np.percentile(배열, [25, 75])   (25%·75% 지점 값 두 개)   ·   IQR 경계는 교안 03 파일 [11-1] 메모
+#    (조건1) & (조건2)   (둘 다)   ·   (조건1) | (조건2)   (하나라도)
 #
 #  주조 공정(16_diecasting.csv)의 사이클타임(번호 3)에는 빈 칸 14개와 아주 큰 값 몇 개가 있습니다.
 #  큰 값이 평균과 표준편차를 끌어올려 다른 이상치를 숨기는지 3시그마를 반복해 보고, 평균을 안 쓰는 IQR 로 검산합니다.

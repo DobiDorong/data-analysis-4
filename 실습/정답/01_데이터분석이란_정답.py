@@ -73,7 +73,10 @@ for line in counts:
 print("합계가 전체와 같은가:", total == len(rows))
 # 해설: counts.get(키, 0) 은 처음 보는 키일 때 0 에서 시작하게 해 줍니다. counts[키] 로 바로 읽으면 KeyError 입니다.
 #       set 은 순서가 매번 다를 수 있어서 보여 줄 때는 sorted 로 줄 세웁니다.
-#       자주 하는 실수: 합계를 비교하지 않으면 칸 번호를 잘못 써도(예: 번호 1) 그럴듯한 숫자가 나와서 모릅니다.
+#       for line in counts: 는 딕셔너리의 키를 하나씩 꺼냅니다(문제의 쓰는 도구 for 키 in counts: 와 같은 모양). total += counts[line] 은 [10] 의 blank += 1 과 같은 더하기입니다.
+#       주의: 이렇게 .get 으로 '나오는 키를 모두' 세면 합계는 늘 len(rows) 라서 이 검산은 항상 True 입니다.
+#       칸 번호를 잘못 써도(예: 번호 1) True 가 나오니 이 검산으로는 못 잡습니다. 그 실수는 출력된 키가 주간·야간·특근인지 눈으로 봐서 잡습니다.
+#       합계 검산이 힘을 쓰는 건 교안 [6-1] 처럼 이름을 손으로 적어 골라 셀 때입니다. 이름 하나를 오타 내면 합이 전체보다 작아져 False 가 됩니다.
 print()
 
 
@@ -101,7 +104,8 @@ for line in ("주간", "야간", "특근"):
     print(line, stat(temps))
 print("전체", stat([float(row[1]) for row in rows]))
 # 해설: 함수는 정의만으론 실행되지 않고 stat(...) 으로 불러야 합니다. 값 여러 개를 딕셔너리로 돌려주면 s["평균"] 처럼 이름으로 꺼낼 수 있습니다.
-#       라인 이름을 오타 내면("주 간") 줄이 0개가 되어 sum/len 에서 ZeroDivisionError 가 납니다. 개수를 같이 찍는 이유입니다.
+#       라인 이름을 오타 내면("주 간") 줄이 0개가 되어, 개수를 찍기도 전에 stat 안의 sum/len 에서 ZeroDivisionError 로 멈춥니다.
+#       이 에러가 나면 이름 오타부터 의심하세요. 개수를 같이 찍는 건 줄 수가 예상(100·99·98)과 맞는지 눈으로 대조하려는 것입니다.
 #       자주 하는 실수: float() 를 빼면 글자의 sum 이 되어 TypeError 가 납니다.
 print()
 
@@ -113,6 +117,7 @@ with open("11_diecasting_series.csv", encoding="utf-8-sig") as f:
     r = csv.reader(f)
     header = next(r)
     rows = list(r)
+# 메모: 사이클타임 값을 담습니다(이름만 01-2 에서 쓰던 currents 를 다시 쓴 것, 전류 아님).
 currents = [float(row[1]) for row in rows]
 avg = sum(currents) / len(currents)
 gaps = [abs(t - avg) for t in currents]

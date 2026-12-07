@@ -11,7 +11,7 @@
 #   3. 변수 이름은 직접 지으세요. ★ 는 돌리기 전에 답부터 적어 보라는 뜻입니다.
 #   4. 쓰는 도구의 모양은 문제마다 적어 뒀습니다. 외우지 말고 보고 쓰세요.
 #      더 막히면 교안 05_Pandas_고르기_정렬_합치기.py 의 해당 섹션 번호를 보세요.
-#   5. 문제는 위에서부터 차례로 어려워집니다. 6·8번은 교안에 없는 새 표(hyd)를 씁니다.
+#   5. 문제는 위에서부터 차례로 어려워집니다. 6·8번은 교안 05 에 없는 새 표를 씁니다(6번 hyd, 8번 hyd · hyd_std).
 #      7·8번은 여러 개념을 섞은 종합 문제입니다. 문제끼리는 서로 독립입니다.
 #   6. 이 파일은 풀기 전에 그대로 돌려도 오류 없이 끝납니다(아무것도 안 찍힙니다).
 # =====================================================================
@@ -27,8 +27,8 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "d
 #   shot     13_diecasting_shot.csv    주조 설비 샷 로그 (200행 8열)
 #   master   13_diecasting_master.csv  설비 대장 (5행 5열)
 #   small    13_diecasting_small.csv   작은 로그 (30행 8열, 눈으로 볼 수 있는 표)
-#   hyd      14_hydraulic.csv          유압 냉각기 측정표 (120행 8열)
-#   hyd_std  14_hydraulic_std.csv      냉각기 상태 기준표 (4행 5열)  <- 교안에 없는 새 표
+#   hyd      14_hydraulic.csv          유압 냉각기 측정표 (120행 8열)  <- 교안 05 에 없는 새 표
+#   hyd_std  14_hydraulic_std.csv      냉각기 상태 기준표 (4행 5열)    <- 교안 05 에 없는 새 표
 shot = pd.read_csv("13_diecasting_shot.csv", encoding="utf-8-sig")
 master = pd.read_csv("13_diecasting_master.csv", encoding="utf-8-sig")
 small = pd.read_csv("13_diecasting_small.csv", encoding="utf-8-sig")
@@ -43,10 +43,11 @@ hyd_std = pd.read_csv("14_hydraulic_std.csv", encoding="utf-8-sig")
 #     small.loc[줄, 열]       이름표로 고르기 (구간 a:b 는 b 를 포함)
 #     small.iloc[줄, 열]      위치 번호로 고르기 (구간 a:b 는 b 를 뺌 · 음수는 뒤에서부터)
 #     a.equals(b)            두 표가 같으면 True
+#     표.index[-5]           뒤에서 다섯 번째 줄의 이름표 (표.index = 이름표 목록, 음수는 뒤에서부터)
 #     표.shape · 표.to_string()
 #
 #  작은 로그(small) 30줄에서 샷 21~25 번 줄을 두 가지 방법으로 뽑아 봅니다.
-#  small 은 이름표가 0 부터라 샷 번호 = 이름표 + 1 입니다. 열 번호는 샷=0, 설비ID=1, 실린더압력=2, 주조압력=3 ... 입니다.
+#  small 은 이름표가 0 부터라 샷 열의 값 = 이름표 + 1 입니다. 열 번호는 샷=0, 설비ID=1, 실린더압력=2, 주조압력=3 ... 입니다.
 #
 #  주어진 것)  small (30행 8열)
 #  할 일)
@@ -97,7 +98,7 @@ hyd_std = pd.read_csv("14_hydraulic_std.csv", encoding="utf-8-sig")
 #    2. 주조압력이 빈 칸인 줄 수를 구하세요.
 #    3. ①의 두 수를 더한 값과 표 전체 줄 수를 같이 찍으세요.
 #    4. ~(주조압력 < 800) 로 센 줄 수를 찍으세요.
-#    5. 800 미만인 줄의 형체력 평균(소수 둘째 자리)과, 그 줄의 샷 번호 앞 3개를 찍으세요.
+#    5. 800 미만인 줄의 형체력 평균(소수 둘째 자리)과, 그 줄의 샷 열 값 앞 3개를 찍으세요.
 #    -> 아래 화면처럼 6줄
 #
 #  ★ 돌리기 전에 결과를 예상해 보세요. 800 미만 줄 수 + 800 이상 줄 수 는 200 일까요, 아닐까요? 아니라면 얼마가 모자랄까요?
@@ -126,7 +127,7 @@ hyd_std = pd.read_csv("14_hydraulic_std.csv", encoding="utf-8-sig")
 #     shot["열"].isin([값, 값])        목록 안에 있으면 True
 #     shot["열"].between(a, b)        a 이상 b 이하(양끝 포함)이면 True
 #     (조건A) & (조건B) · (조건A) | (조건B)   조건마다 괄호, 둘 다 / 하나라도
-#     shot.query("형체력 >= 250 and 설비ID in ['DIE-A-02', 'DIE-B-02']")   조건을 글자로 (안에서는 and)
+#     shot.query("사이클타임 > 30 and 품질등급 in ['불량', '주의']")   조건을 글자로 (안에서는 and · in)
 #     shot.loc[마스크, "열"].value_counts().to_dict()   값별 개수를 {값: 개수} 로
 #
 #  DIE-A-02 와 DIE-B-02 두 설비에서 형체력이 250~260 ton 인 '표준 구간' 샷만 모아 품질을 보려고 합니다.
@@ -250,8 +251,8 @@ hyd_std = pd.read_csv("14_hydraulic_std.csv", encoding="utf-8-sig")
 # =====================================================================
 #  쓰는 도구 :
 #     hyd.loc[hyd["열"] == "값"]       조건으로 거른 표
-#     pd.concat([표1, 표2], ignore_index=True)   표를 아래로 이어 붙이기 (ignore_index=True 는 번호 새로 매김)
-#     표.sort_index()               이름표(번호) 순서로 다시 세우기
+#     pd.concat([표1, 표2], ignore_index=True)   표를 아래로 이어 붙이기 (ignore_index=True 는 이름표를 0부터 새로 매김)
+#     표.sort_index()               이름표 순서로 다시 세우기
 #     표.index[:3].tolist()          앞 3개 이름표를 목록으로
 #     a.equals(b)                   두 표가 같으면 True
 #
@@ -302,7 +303,7 @@ hyd_std = pd.read_csv("14_hydraulic_std.csv", encoding="utf-8-sig")
 #    2. 붙인 표에 형체력비율(= 형체력 / 정격형체력 x 100, 소수 첫째 자리 반올림) 열을 만들고, 그 열의 최솟값과 최댓값을 찍으세요.
 #    3. 라인이 "B" 이고 형체력비율이 85 미만인 줄을 골라 줄 수를 찍으세요(.copy() 로 따로 쓰는 표로).
 #    4. ③ 의 표를 형체력비율 작은 순(동값 순서 고정)으로 세우고 샷 · 설비ID · 형체력 · 정격형체력 · 형체력비율 앞 5줄을 찍으세요.
-#    5. ④ 의 표를 OUT 경로에 번호 없이 저장하고, 다시 읽어 shape 를 찍으세요.
+#    5. ④ 의 표를 OUT 경로에 왼쪽 이름표 없이 저장하고, 다시 읽어 shape 를 찍으세요.
 #    -> 아래 화면처럼 표 1개 + 5줄
 #
 #  ★ 돌리기 전에 결과를 예상해 보세요. 붙인 표의 줄 수는 200 일까요, 185 일까요? 형체력이 빈 칸인 줄은 ③ 에 들어갈까요?
